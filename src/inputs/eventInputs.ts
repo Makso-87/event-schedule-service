@@ -1,4 +1,53 @@
-import { Field, InputType } from 'type-graphql';
+import { Field, InputType, Int, registerEnumType } from 'type-graphql';
+
+export enum SortDirection {
+    ASC = 'ASC',
+    DESC = 'DESC',
+}
+
+registerEnumType(SortDirection, {
+    name: 'SortDirection',
+    description: 'Направление сортировки',
+});
+
+export enum EventSortField {
+    NAME = 'name',
+    CATEGORY = 'category',
+    START_DATE = 'startDate',
+    CREATED_AT = 'createdAt',
+}
+
+registerEnumType(EventSortField, {
+    name: 'EventSortField',
+    description: 'Поле для сортировки событий',
+});
+
+@InputType()
+export class EventFilterInput {
+    @Field({ nullable: true })
+    search?: string;
+
+    @Field({ nullable: true })
+    categoryId?: string;
+}
+
+@InputType()
+export class EventSortInput {
+    @Field(() => EventSortField)
+    field: EventSortField;
+
+    @Field(() => SortDirection, { defaultValue: SortDirection.ASC })
+    direction: SortDirection;
+}
+
+@InputType()
+export class PaginationInput {
+    @Field(() => Int, { defaultValue: 0 })
+    skip: number;
+
+    @Field(() => Int, { defaultValue: 10 })
+    take: number;
+}
 
 @InputType()
 export class CreateEventInput {
