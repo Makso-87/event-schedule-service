@@ -13,6 +13,7 @@ registerEnumType(SortDirection, {
 export enum EventSortField {
     NAME = 'name',
     CATEGORY = 'category',
+    PLACE = 'place',
     START_DATE = 'startDate',
     CREATED_AT = 'createdAt',
 }
@@ -29,6 +30,15 @@ export class EventFilterInput {
 
     @Field({ nullable: true })
     categoryId?: string;
+
+    @Field(() => [String], { nullable: true })
+    categoryIds?: string[];
+
+    @Field({ nullable: true })
+    dateFrom?: string;
+
+    @Field({ nullable: true })
+    dateTo?: string;
 }
 
 @InputType()

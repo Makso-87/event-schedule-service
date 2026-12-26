@@ -4,7 +4,7 @@ module.exports = {
         es2020: true,
         node: true,
     },
-    extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended', 'prettier', 'airbnb'],
+    extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended', 'airbnb-base', 'prettier'],
     parser: '@typescript-eslint/parser',
     parserOptions: {
         ecmaVersion: 11,
@@ -18,7 +18,7 @@ module.exports = {
         '@typescript-eslint/no-empty-function': 'error',
         'no-shadow': 'off',
         'max-len': ['warn', { code: 120 }],
-        indent: ['error', 4],
+        indent: ['error', 4, { SwitchCase: 1, ignoredNodes: ['PropertyDefinition[decorators.length > 0]'] }],
         'comma-dangle': 'off',
         'import/no-extraneous-dependencies': 'off',
         'no-console': 'off',
@@ -40,4 +40,12 @@ module.exports = {
         'class-methods-use-this': 'off',
         'newline-per-chained-call': 'off',
     },
+    overrides: [
+        {
+            files: ['src/migrations/**/*.ts'],
+            rules: {
+                'max-len': ['warn', { code: 120, ignoreStrings: true, ignoreTemplateLiterals: true }],
+            },
+        },
+    ],
 };
