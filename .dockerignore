@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.github
+.idea
+.env
+.env.*
+src/createUser.ts
+*.pem
+*.key
+npm-debug.log*
+deploy
+DEPLOYMENT.md
