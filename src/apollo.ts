@@ -4,9 +4,7 @@ import { createGraphQLSchema, TGraphQLContext } from './graphql';
 export const createApolloServer = async () => {
     const apollo = new ApolloServer({
         schema: await createGraphQLSchema(),
-        context: ({ req, res }: TGraphQLContext) => {
-            return { req, res };
-        },
+        context: ({ req, res }: TGraphQLContext) => ({ req, res }),
         cache: 'bounded',
         persistedQueries: false,
     });

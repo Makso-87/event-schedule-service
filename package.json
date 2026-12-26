@@ -6,6 +6,8 @@
     "scripts": {
         "start": "node dist/index.js",
         "build": "tsc --project tsconfig.json",
+        "lint": "eslint . --ext .js,.ts --max-warnings 0",
+        "lint:fix": "eslint . --ext .js,.ts --max-warnings 0 --fix",
         "service": "ts-node-dev src/index.ts",
         "typeorm": "ts-node ./node_modules/typeorm/cli",
         "db:migration:create_example": "npm run typeorm -- migration:generate -d src/db.ts ./src/migrations/MigrationNameHere",
@@ -42,6 +44,7 @@
         "@typescript-eslint/eslint-plugin": "^8.13.0",
         "eslint": "^8.57.1",
         "eslint-config-airbnb": "^19.0.4",
+        "eslint-config-airbnb-base": "^15.0.0",
         "eslint-config-prettier": "^9.1.0",
         "eslint-plugin-import": "^2.31.0",
         "prettier": "^3.3.3",

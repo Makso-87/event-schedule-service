@@ -5,12 +5,11 @@ import { EventResolver } from './resolvers/eventResolver';
 import { EventCategoryResolver } from './resolvers/eventCategoryResolver';
 import { customAuthChecker } from './utils/customAuthChecker';
 
-export const createGraphQLSchema = () => {
-    return buildSchema({
+export const createGraphQLSchema = () =>
+    buildSchema({
         resolvers: [UserResolver, EventResolver, EventCategoryResolver],
         authChecker: customAuthChecker,
     });
-};
 
 export type TGraphQLContext = {
     req: express.Request;
